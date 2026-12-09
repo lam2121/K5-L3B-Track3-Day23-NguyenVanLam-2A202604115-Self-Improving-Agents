@@ -1,0 +1,65 @@
+{
+  "k": 5,
+  "mode": "mock",
+  "selection_rule": "Chọn ứng viên có val_passed cao nhất trên 40 tác vụ val (tie-break: token/tác vụ thấp hơn, rồi tên).",
+  "val_scores": [
+    {
+      "name": "cand_1_chunk_ma",
+      "lesson": "Chunk: keep partial batch, reject invalid size. Moving average: reject invalid window, including empty.",
+      "val_passed": 28,
+      "val_total": 40,
+      "val_rate": 0.7,
+      "val_tokens_per_task": 495.7
+    },
+    {
+      "name": "cand_2_chunk_dedupe",
+      "lesson": "Chunk: keep partial batch, reject invalid size. Dedupe: keep first occurrence in encounter order.",
+      "val_passed": 26,
+      "val_total": 40,
+      "val_rate": 0.65,
+      "val_tokens_per_task": 493.12
+    },
+    {
+      "name": "cand_3_ma_dedupe",
+      "lesson": "Moving average: reject invalid window, including empty. Dedupe: keep first occurrence in encounter order.",
+      "val_passed": 30,
+      "val_total": 40,
+      "val_rate": 0.75,
+      "val_tokens_per_task": 495.77
+    },
+    {
+      "name": "cand_4_all_dev_clusters",
+      "lesson": "Chunk: keep partial batch, reject invalid size. Moving average: reject invalid window, including empty. Dedupe: keep first occurrence in encounter order.",
+      "val_passed": 34,
+      "val_total": 40,
+      "val_rate": 0.85,
+      "val_tokens_per_task": 509.15
+    },
+    {
+      "name": "cand_5_chunk_only",
+      "lesson": "Chunk: keep partial batch, reject nonpositive size.",
+      "val_passed": 27,
+      "val_total": 40,
+      "val_rate": 0.675,
+      "val_tokens_per_task": 481.5
+    }
+  ],
+  "selected_candidate": "cand_4_all_dev_clusters",
+  "selected_val_passed": 34,
+  "selected_val_total": 40,
+  "selected_val_rate": 0.85,
+  "selected_val_b_passed": 14,
+  "selected_val_b_total": 20,
+  "selected_val_b_rate": 0.7,
+  "v0_val_b_passed": 7,
+  "v0_val_b_total": 20,
+  "v0_val_b_rate": 0.35,
+  "optimism_gap_pp": 15.0,
+  "winners_curse_simulation": {
+    "true_rate": 0.6,
+    "mean_best": 0.69013,
+    "trials": 5000,
+    "mean_best_pct": 69.01
+  },
+  "analysis": "Chọn bản tốt nhất trong K = 5 ứng viên ngay trên val làm điểm val hưởng thêm thiên lệch chọn lọc (winner's curse). Mô phỏng 5 ứng viên cùng tỷ lệ thật 60% trên 40 bài cho điểm cao nhất kỳ vọng ~68,9%, cần tập độc lập val_b để kiểm chứng lại."
+}

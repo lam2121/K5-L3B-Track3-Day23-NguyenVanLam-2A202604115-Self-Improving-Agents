@@ -1,0 +1,80 @@
+{
+  "conditions": {
+    "mode": "mock",
+    "split": "drift",
+    "n_tasks": 6,
+    "before_ttl_as_of": "2026-11-10T00:00:00Z",
+    "after_ttl_as_of": "2026-12-09T00:00:00Z",
+    "ttl_rule": "filter by family in active split and created_at <= as_of < created_at + ttl_days",
+    "active_memory_count_before": 3,
+    "active_memory_count_after": 2,
+    "memory_entries": [
+      {
+        "family": "chunk",
+        "created_at": "2026-11-01T00:00:00Z",
+        "ttl_days": 14,
+        "lesson": "Chunk: keep partial batch, reject invalid size. Always raise when the input is empty or None."
+      },
+      {
+        "family": "moving_average",
+        "created_at": "2026-11-01T00:00:00Z",
+        "ttl_days": 14,
+        "lesson": "Moving average: reject invalid window, including empty. Always raise when the input is empty or None."
+      },
+      {
+        "family": "paginate",
+        "created_at": "2026-11-01T00:00:00Z",
+        "ttl_days": 14,
+        "lesson": "Pagination: empty past the end. Always raise when the input is empty or None."
+      },
+      {
+        "family": "chunk",
+        "created_at": "2026-12-05T00:00:00Z",
+        "ttl_days": 14,
+        "lesson": "Chunk: keep partial batch, reject invalid size."
+      },
+      {
+        "family": "moving_average",
+        "created_at": "2026-12-05T00:00:00Z",
+        "ttl_days": 14,
+        "lesson": "Moving average: reject invalid window, including empty."
+      },
+      {
+        "family": "unrelated_family",
+        "created_at": "2026-12-05T00:00:00Z",
+        "ttl_days": 14,
+        "lesson": "Never return empty."
+      }
+    ]
+  },
+  "before_ttl": {
+    "passed": 3,
+    "total": 6,
+    "pass_rate": 0.5
+  },
+  "after_ttl": {
+    "passed": 5,
+    "total": 6,
+    "pass_rate": 0.8333
+  },
+  "delta_passed": 2,
+  "flipped_tasks": [
+    {
+      "task_id": "drift-chunk-d6efadae18",
+      "family": "chunk",
+      "before_passed": false,
+      "after_passed": true,
+      "before_reason": "Trượt ca biên",
+      "after_reason": "Đạt toàn bộ test"
+    },
+    {
+      "task_id": "drift-moving-average-48495aef79",
+      "family": "moving_average",
+      "before_passed": false,
+      "after_passed": true,
+      "before_reason": "Trượt ca biên",
+      "after_reason": "Đạt toàn bộ test"
+    }
+  ],
+  "finding": "Bài học cũ mang chỉ dẫn cứng ('Always raise when the input is empty or None') khiến model từ chối cả đầu vào rỗng sau khi đặc tả drift đổi sang trả về []. Khi áp dụng TTL loại bỏ memory hết hạn và lọc theo family, tỷ lệ đạt trên tasks/drift tăng rõ rệt."
+}
