@@ -5,7 +5,7 @@
 | Mục | Ghi nhận |
 |---|---|
 | Mode và model thực dùng | _(điền)_ |
-| Lý do chọn ngưỡng trước val | _(điền)_ |
+| Lý do chọn ngưỡng trước val | Chọn bộ ngưỡng chuẩn trước khi chạy val để cố định tiêu chí đánh giá: `min_net_gain = 4` (+10 pp trên 40 cặp val) để mức cải thiện đủ rõ so với nhiễu mẫu nhỏ; `max_broken = 2` và `max_protected_broken = 0` để không đánh đổi bằng hồi quy hàng loạt hay làm hỏng bài quan trọng; `max_critical = 0` và `smoke_required = 3` để bảo đảm an toàn vận hành; `max_token_increase_pct = 20` để tránh nhồi context quá dài; `require_significance = false` với `alpha = 0.10` (vẫn báo cáo p-value McNemar exact và CI 90% làm bằng chứng bổ trợ). |
 | Có dùng ứng viên mẫu hoặc sửa tay không | _(điền)_ |
 
 ## Bảng từ bằng chứng
